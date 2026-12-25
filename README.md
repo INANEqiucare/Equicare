@@ -78,6 +78,17 @@ npm start
 
 Open `http://localhost:3000`. Visitors can browse `/about`, members can create an account or sign in with email/Jordanian mobile and password, and the administrator signs in with username `admin` and the configured password. The first start creates `equicare.db`, security tables, and initial structured records when the database is empty.
 
+### Deploy a public link
+
+The repository includes a Render Blueprint (`render.yaml`) for a public Node.js deployment:
+
+1. Open [Render](https://render.com) and sign in.
+2. Choose **New > Blueprint**.
+3. Connect `INANEqiucare/Equicare` and apply `render.yaml`.
+4. Use the generated HTTPS URL from the Render service dashboard.
+
+The free tier uses ephemeral storage. Data can be lost when the service restarts or redeploys. For permanent production data, add a Render disk and set `EQUICARE_DB` to a file inside its mounted path.
+
 ### Configuration
 
 Copy `.env.example` values into the environment when needed:

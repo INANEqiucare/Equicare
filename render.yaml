@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: equicare
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /about
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: EQUICARE_DB
+        value: /tmp/equicare.db
+      - key: EQUICARE_ADMIN_PASSWORD
+        generateValue: true
