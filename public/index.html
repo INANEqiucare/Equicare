@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1B3A2E">
+  <meta name="description" content="INAN · EquiCare — Horse stable and equestrian club">
+  <title>INAN · EquiCare Equestrian Club</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+  <div class="ambient ambient-three" aria-hidden="true"></div>
+
+  <section id="introScreen" class="intro-screen" aria-label="INAN equestrian introduction">
+    <div class="intro-noise" aria-hidden="true"></div>
+    <div class="intro-orbit intro-orbit-one" aria-hidden="true"></div>
+    <div class="intro-orbit intro-orbit-two" aria-hidden="true"></div>
+    <div class="intro-card">
+      <div class="intro-brand-line">
+        <span class="intro-emblem" aria-hidden="true"><span>♞</span></span>
+        <div>
+          <p class="intro-kicker" data-t="brandKicker">INAN · EQUICARE</p>
+          <h1 data-t="introProject">INAN</h1>
+          <span class="intro-equicare-mark">EquiCare</span>
+          <p class="intro-subtitle">Every horse. Every moment. One stable.</p>
+        </div>
+      </div>
+      <p class="intro-copy">A refined equestrian command centre for horse profiles, daily care, memberships, staff, stables, bookings and events.</p>
+      <div class="intro-horse-slider" aria-label="Horse breeds around the world">
+        <article class="intro-horse-slide active" style="--slide-image:url('img/pdf-49.jpg')">
+          <span>Arabian · H-001</span><h2>Al-Adham</h2><p>Elegant and intelligent, famous for endurance, spirit and a close bond with riders.</p>
+        </article>
+        <article class="intro-horse-slide" style="--slide-image:url('img/pdf-73.jpg')">
+          <span>Thoroughbred · H-002</span><h2>Royal Windsor</h2><p>A powerful and athletic horse celebrated in racing, jumping and competitive sport.</p>
+        </article>
+        <article class="intro-horse-slide" style="--slide-image:url('img/pdf-52.jpg')">
+          <span>Quarter Horse · H-003</span><h2>Dakota Belle</h2><p>A versatile Quarter Horse known for speed, agility and a dependable Western riding character.</p>
+        </article>
+        <article class="intro-horse-slide" style="--slide-image:url('img/pdf-61.jpg')">
+          <span>Andalusian · H-004</span><h2>El Matador</h2><p>Graceful and courageous, admired for classical dressage and noble, expressive movement.</p>
+        </article>
+        <article class="intro-horse-slide" style="--slide-image:url('img/pdf-64.jpg')">
+          <span>Friesian · H-005</span><h2>Van Gogh</h2><p>Known for a flowing dark coat, long mane and expressive, elevated movement.</p>
+        </article>
+        <article class="intro-horse-slide" style="--slide-image:url('img/pdf-67.jpg')">
+          <span>Akhal-Teke · H-006</span><h2>Altai Star</h2><p>A rare, metallic-coated horse recognised for speed, stamina and a distinctive character.</p>
+        </article>
+        <article class="intro-horse-slide" style="--slide-image:url('img/pdf-70.jpg')">
+          <span>Appaloosa · H-007</span><h2>Cheyenne</h2><p>Famous for spotted coats, versatility and heritage rooted in the Nez Perce tradition.</p>
+        </article>
+        <article class="intro-horse-slide" style="--slide-image:url('img/pdf-58.jpg')">
+          <span>Morgan · H-008</span><h2>Boston Ranger</h2><p>Compact, versatile and spirited, valued for strength, endurance and willing character.</p>
+        </article>
+        <article class="intro-horse-slide" style="--slide-image:url('img/pdf-52.jpg')">
+          <span>Clydesdale · H-009</span><h2>Highland Wallace</h2><p>A powerful draft horse with feathered legs, strength and a calm working nature.</p>
+        </article>
+        <article class="intro-horse-slide" style="--slide-image:url('img/pdf-73.jpg')">
+          <span>Shire · H-010</span><h2>King Arthur</h2><p>One of Britain's greatest draft breeds, known for size, strength and a gentle temperament.</p>
+        </article>
+        <div class="intro-horse-dots" aria-hidden="true"><span class="active"></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      </div>
+      <p class="intro-pillars"><span>HORSE CARE</span><i></i><span>SMART BOOKINGS</span><i></i><span>CLUB MANAGEMENT</span></p>
+      <div class="intro-progress-wrap">
+        <div class="intro-progress" role="progressbar" aria-label="Loading introduction" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0">
+          <span id="introProgressBar"></span>
+        </div>
+        <div class="intro-progress-meta"><span>Discover the Inan Equestrian Club</span><strong><span id="introCountdown">10</span>s</strong></div>
+      </div>
+    </div>
+    <div class="intro-footer">EQUESTRIAN CLUB &amp; HORSE STABLE MANAGEMENT</div>
+  </section>
+
+  <div id="appView" class="app-view">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-head">
+        <a class="brand" href="/" data-route="dashboard"><span class="brand-symbol">✦</span><span><strong><span data-t="brandName">INAN</span> <em>EquiCare</em></strong><small data-t="brandSub">Stable operations</small></span></a>
+        <button id="sidebarClose" class="icon-button mobile-only" type="button" aria-label="Close navigation">×</button>
+      </div>
+      <div class="sidebar-scroll">
+        <p class="nav-label" data-t="workspace">Workspace</p>
+        <nav id="primaryNav" class="primary-nav" aria-label="Primary navigation"></nav>
+        <p class="nav-label nav-label-spaced" data-t="administration">Administration</p>
+        <nav id="adminNav" class="primary-nav" aria-label="Administration navigation"></nav>
+      </div>
+      <div class="sidebar-foot">
+        <div class="stable-status"><span class="status-dot"></span><span><strong data-t="stableOnline">Stable online</strong><small data-t="stableReady">All systems ready</small></span></div>
+      </div>
+    </aside>
+
+    <div class="page-shell">
+      <header class="topbar">
+        <div class="topbar-start">
+          <button id="sidebarToggle" class="icon-button mobile-only" type="button" aria-label="Open navigation">☰</button>
+          <div><p class="topbar-kicker" id="pageKicker" data-t="brandKicker">INAN · EQUICARE</p><h1 id="pageTitle">Dashboard</h1></div>
+        </div>
+        <div class="topbar-actions">
+          <div class="global-search"><span aria-hidden="true">⌕</span><input id="globalSearch" type="search" placeholder="Search Anan…" aria-label="Global search" autocomplete="off"><div id="globalSearchResults" class="global-search-results" hidden></div></div>
+          <button id="languageButton" class="button button-ghost button-small" type="button">العربية</button>
+          <div id="publicAuthActions" class="public-auth-actions" hidden><button id="publicLoginButton" class="button button-ghost button-small" type="button">Sign in</button><button id="publicRegisterButton" class="button button-primary button-small" type="button">Create account</button></div>
+          <div class="user-menu"><div class="avatar" id="userAvatar">—</div><div><strong id="userName">Signed out</strong><small id="userRole">Sign in required</small></div><button id="logoutButton" class="icon-button" type="button" aria-label="Sign out" hidden>↪</button></div>
+        </div>
+      </header>
+      <main id="main" class="main-content" tabindex="-1"></main>
+      <footer class="app-footer"><span>♞ <strong data-t="brandName">INAN</strong> <small>EquiCare</small></span><span data-t="footerText">Horse stable &amp; equestrian club management system · JOD</span></footer>
+    </div>
+  </div>
+
+  <dialog id="authDialog" class="modal auth-dialog">
+    <section id="authLoginPage" class="auth-page">
+      <div class="modal-head"><div><p class="eyebrow">INAN EQUESTRIAN CLUB · EQUICARE</p><h2 data-t="authTitle">Secure access</h2></div><button id="authDialogClose" class="icon-button" type="button" aria-label="Explore the club">×</button></div>
+      <div class="modal-body">
+        <p class="muted auth-dialog-copy" data-t="authCopy">Sign in with email, Jordanian mobile, or Google.</p>
+        <form id="loginForm" class="stack-form" novalidate>
+          <label><span>Email, Jordanian number, or admin username</span><input name="identifier" autocomplete="username" required></label>
+          <label><span data-t="password">Password</span><input name="password" type="password" autocomplete="current-password" required></label>
+          <p id="loginError" class="form-error" role="alert"></p>
+          <button class="button button-primary auth-submit" type="submit" data-t="signIn">Sign in</button>
+        </form>
+        <div class="auth-divider"><span>or</span></div>
+        <a id="googleLogin" class="button button-google" href="/api/auth/google"><span aria-hidden="true">G</span> Continue with Google</a>
+        <p id="googleUnavailable" class="auth-provider-note" hidden>Google sign-in needs server OAuth configuration.</p>
+        <div class="auth-page-links"><button id="switchToSignup" class="auth-link-button" type="button">Create a new account</button><button class="auth-link-button" type="button" data-action="route" data-route="about">Explore the club</button></div>
+        <div class="modal-actions"><button id="authLanguage" class="button button-ghost" type="button">العربية</button></div>
+      </div>
+      <aside class="auth-visual auth-page-visual"><div class="auth-quote"><span class="quote-mark">“</span><p>INAN brings riders, horses and expert care together.</p><span class="quote-rule"></span><small>INAN EQUESTRIAN CLUB <i>·</i> EQUICARE</small></div></aside>
+    </section>
+    <section id="authRegisterPage" class="auth-page" hidden>
+      <div class="modal-head"><div><p class="eyebrow">INAN EQUESTRIAN CLUB · EQUICARE</p><h2>Create your account</h2></div><button class="icon-button" type="button" data-auth-close aria-label="Explore the club">×</button></div>
+      <div class="modal-body">
+        <p class="muted auth-dialog-copy">Register with an email, a Jordanian mobile number, or both.</p>
+        <form id="registerForm" class="stack-form" novalidate>
+          <label><span>Full name</span><input name="name" autocomplete="name" minlength="2" maxlength="120" required></label>
+          <label><span>Email address</span><input name="email" type="email" autocomplete="email"></label>
+          <label><span>Jordanian mobile number</span><input name="phone" type="tel" autocomplete="tel" placeholder="+962 7X XXX XXXX"></label>
+          <label><span>Create password (10+ characters)</span><input name="password" type="password" autocomplete="new-password" minlength="10" required></label>
+          <p id="registerError" class="form-error" role="alert"></p>
+          <button class="button button-primary auth-submit" type="submit">Create account</button>
+        </form>
+        <div class="auth-page-links"><button id="switchToLogin" class="auth-link-button" type="button">Already have an account? Sign in</button><button class="auth-link-button" type="button" data-action="route" data-route="about">Explore the club</button></div>
+      </div>
+      <aside class="auth-visual auth-page-visual"><div class="auth-quote"><span class="quote-mark">“</span><p>Start your equestrian journey with Inan.</p><span class="quote-rule"></span><small>INAN EQUESTRIAN CLUB <i>·</i> EQUICARE</small></div></aside>
+    </section>
+  </dialog>
+  <dialog id="dialog" class="modal"><form id="dialogForm" method="dialog"></form></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>

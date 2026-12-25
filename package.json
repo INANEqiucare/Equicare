@@ -1,0 +1,21 @@
+{
+  "name": "anan",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Anan – Horse Stable and Equestrian Club Management System",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "check": "node --check server.js && node --check public/app.js"
+  },
+  "dependencies": {
+    "better-sqlite3": "^12.4.6",
+    "express": "^4.21.2"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "allowScripts": {
+    "better-sqlite3@12.4.6": true
+  }
+}

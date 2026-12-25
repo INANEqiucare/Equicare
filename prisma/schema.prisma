@@ -1,0 +1,511 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Horse {
+  horse_id                  Int                    @id @default(autoincrement())
+  name                      String
+  birth_date                DateTime?
+  breed                     String?
+  gender                    String?
+  owner_member_id           Int?
+  assigned_trainer_staff_id String?
+  stall_id                  String?                @unique
+  status                    String                 @default("Active")
+  image_url                 String?
+  description               String?
+  archived_at               DateTime?
+  owner                     Member?                @relation("HorseOwner", fields: [owner_member_id], references: [member_id], onDelete: SetNull)
+  assigned_trainer          Staff?                 @relation("HorseTrainer", fields: [assigned_trainer_staff_id], references: [staff_id], onDelete: SetNull)
+  stall                     Stall?                 @relation(fields: [stall_id], references: [stall_id], onDelete: SetNull)
+  bookings                  Booking[]
+  photos                    HorsePhoto[]
+  medical_records           HorseMedicalRecord[]
+  care_records              HorseCareRecord[]
+  training_records          HorseTrainingRecord[]
+  competitions              HorseCompetition[]
+  registrations             EventRegistration[]
+  competition_results       CompetitionResult[]
+  documents                 DocumentRecord[]
+  stall_reservations        StallReservation[]
+  calendar_entries          CalendarEntry[]
+
+  @@index([name])
+  @@index([breed, gender, status])
+  @@index([owner_member_id])
+}
+
+model Member {
+  member_id       Int                @id @default(autoincrement())
+  name            String
+  gender          String?
+  phone           String?
+  join_date       DateTime?
+  membership_type String?
+  status          String             @default("Active")
+  notes           String?
+  archived_at     DateTime?
+  owned_horses    Horse[]            @relation("HorseOwner")
+  bookings        Booking[]
+  payments        Payment[]
+  activities      MemberActivity[]
+  registrations   EventRegistration[]
+  results         CompetitionResult[]
+  documents       DocumentRecord[]
+  calendar_entries CalendarEntry[]
+
+  @@index([name])
+  @@index([membership_type, status])
+}
+
+model Staff {
+  staff_id                   String                 @id
+  name                       String
+  phone                      String?
+  job_title                  String?
+  salary                     Decimal?               @db.Decimal(12, 2)
+  hire_date                  DateTime?
+  shift                      String?
+  status                     String                 @default("Active")
+  archived_at                DateTime?
+  trained_horses             Horse[]                @relation("HorseTrainer")
+  bookings                   Booking[]
+  veterinary_records         HorseMedicalRecord[]
+  care_records               HorseCareRecord[]
+  training_records           HorseTrainingRecord[]
+  users                      UserAccount[]
+  calendar_entries           CalendarEntry[]
+
+  @@index([name])
+  @@index([job_title, shift, status])
+}
+
+model Stall {
+  stall_id       String              @id
+  status         String              @default("Available")
+  size           String              @default("Standard")
+  location_id    Int?
+  location       Location?           @relation(fields: [location_id], references: [location_id], onDelete: SetNull)
+  horse          Horse?
+  reservations   StallReservation[]
+
+  @@index([status, size])
+}
+
+model Event {
+  event_id              Int                 @id @default(autoincrement())
+  event_name            String
+  event_type            String
+  event_date            DateTime
+  start_at              DateTime?
+  end_at                DateTime?
+  location_id           Int?
+  payment               Decimal             @default(0) @db.Decimal(12, 2)
+  status                String              @default("Scheduled")
+  description           String?
+  image_url             String?
+  registration_deadline DateTime?
+  capacity              Int?
+  archived_at           DateTime?
+  location              Location?           @relation(fields: [location_id], references: [location_id], onDelete: SetNull)
+  bookings              Booking[]
+  registrations         EventRegistration[]
+  results               CompetitionResult[]
+  horse_competitions    HorseCompetition[]
+  payments              Payment[]
+  documents             DocumentRecord[]
+  calendar_entries      CalendarEntry[]
+
+  @@index([event_date, status])
+  @@index([event_type])
+  @@index([location_id])
+}
+
+model Inventory {
+  item_id            Int                    @id @default(autoincrement())
+  item_name          String
+  category           String
+  quantity_in_stock  Int                    @default(0)
+  reorder_level      Int                    @default(0)
+  unit               String?
+  notes              String?
+  archived_at        DateTime?
+  transactions       InventoryTransaction[]
+
+  @@index([item_name])
+  @@index([category])
+}
+
+model Booking {
+  booking_id         Int               @id @default(autoincrement())
+  service_plan       String            @default("Single session")
+  booking_type       String
+  booking_datetime   DateTime
+  duration_min       Int               @default(60)
+  booking_status     String            @default("Pending")
+  horse_id           Int?
+  member_id          Int?
+  staff_id           String?
+  location_id        Int?
+  event_id           Int?
+  monthly_fee        Decimal?          @db.Decimal(12, 2)
+  booking_fee        Decimal?          @db.Decimal(12, 2)
+  notes              String?
+  created_by_user_id Int?
+  created_at         DateTime          @default(now())
+  updated_at         DateTime          @updatedAt
+  horse              Horse?            @relation(fields: [horse_id], references: [horse_id], onDelete: SetNull)
+  member             Member?           @relation(fields: [member_id], references: [member_id], onDelete: SetNull)
+  staff              Staff?            @relation(fields: [staff_id], references: [staff_id], onDelete: SetNull)
+  location           Location?         @relation(fields: [location_id], references: [location_id], onDelete: SetNull)
+  event              Event?            @relation(fields: [event_id], references: [event_id], onDelete: SetNull)
+  created_by         UserAccount?      @relation("BookingCreator", fields: [created_by_user_id], references: [user_id], onDelete: SetNull)
+  payments           Payment[]
+  history            BookingHistory[]
+  calendar_entries   CalendarEntry[]
+
+  @@index([booking_datetime, booking_status])
+  @@index([horse_id, staff_id, location_id])
+}
+
+model ServiceRate {
+  service_code   String   @id
+  service_name   String
+  fee            Decimal  @db.Decimal(12, 2)
+  billing_period String
+  updated_at     DateTime @updatedAt
+}
+
+model Location {
+  location_id     Int                @id @default(autoincrement())
+  zone_name       String
+  address         String?
+  website         String?
+  description     String?
+  map_url         String?
+  events          Event[]
+  bookings        Booking[]
+  stalls          Stall[]
+  calendar_entries CalendarEntry[]
+
+  @@index([zone_name])
+}
+
+model UserAccount {
+  user_id          Int                  @id @default(autoincrement())
+  username         String               @unique
+  display_name     String
+  email            String?              @unique
+  password_hash    String
+  is_active        Boolean              @default(true)
+  staff_id         String?
+  created_at       DateTime             @default(now())
+  updated_at       DateTime             @updatedAt
+  staff            Staff?               @relation(fields: [staff_id], references: [staff_id], onDelete: SetNull)
+  roles            UserRole[]
+  sessions         Session[]
+  audit_logs       AuditLog[]
+  verified_results CompetitionResult[]  @relation("ResultVerifier")
+  created_documents DocumentRecord[]
+  created_announcements Announcement[]
+  created_bookings Booking[]            @relation("BookingCreator")
+  created_calendar_entries CalendarEntry[]
+  inventory_transactions InventoryTransaction[]
+  booking_history  BookingHistory[]
+  stall_reservations StallReservation[]
+  password_resets  PasswordReset[]
+
+  @@index([is_active])
+}
+
+model Role {
+  role_id       Int              @id @default(autoincrement())
+  name          String           @unique
+  description   String?
+  users         UserRole[]
+  permissions   RolePermission[]
+}
+
+model Permission {
+  permission_id Int              @id @default(autoincrement())
+  code          String           @unique
+  description   String?
+  roles         RolePermission[]
+}
+
+model UserRole {
+  user_id Int
+  role_id Int
+  user    UserAccount @relation(fields: [user_id], references: [user_id], onDelete: Cascade)
+  role    Role        @relation(fields: [role_id], references: [role_id], onDelete: Cascade)
+
+  @@id([user_id, role_id])
+}
+
+model RolePermission {
+  role_id       Int
+  permission_id Int
+  role          Role       @relation(fields: [role_id], references: [role_id], onDelete: Cascade)
+  permission    Permission @relation(fields: [permission_id], references: [permission_id], onDelete: Cascade)
+
+  @@id([role_id, permission_id])
+}
+
+model Session {
+  session_id   String      @id
+  user_id      Int
+  expires_at   DateTime
+  created_at   DateTime    @default(now())
+  last_seen_at DateTime    @updatedAt
+  user         UserAccount @relation(fields: [user_id], references: [user_id], onDelete: Cascade)
+
+  @@index([user_id, expires_at])
+}
+
+model AuditLog {
+  audit_id    Int         @id @default(autoincrement())
+  user_id     Int?
+  action      String
+  resource    String
+  resource_id String?
+  metadata    Json?
+  created_at  DateTime    @default(now())
+  user        UserAccount? @relation(fields: [user_id], references: [user_id], onDelete: SetNull)
+
+  @@index([resource, created_at])
+}
+
+model HorsePhoto {
+  photo_id    Int      @id @default(autoincrement())
+  horse_id    Int
+  file_url    String
+  caption     String?
+  is_primary  Boolean  @default(false)
+  created_at  DateTime @default(now())
+  horse       Horse    @relation(fields: [horse_id], references: [horse_id], onDelete: Cascade)
+}
+
+model HorseMedicalRecord {
+  medical_record_id     Int       @id @default(autoincrement())
+  horse_id              Int
+  record_type           String
+  visit_date            DateTime
+  veterinarian_staff_id String?
+  diagnosis             String?
+  treatment             String?
+  notes                 String?
+  next_due_date         DateTime?
+  created_at            DateTime  @default(now())
+  horse                 Horse     @relation(fields: [horse_id], references: [horse_id], onDelete: Cascade)
+  veterinarian          Staff?    @relation(fields: [veterinarian_staff_id], references: [staff_id], onDelete: SetNull)
+
+  @@index([horse_id, visit_date])
+}
+
+model HorseCareRecord {
+  care_record_id Int       @id @default(autoincrement())
+  horse_id       Int
+  care_type      String
+  performed_at   DateTime
+  staff_id       String?
+  notes          String?
+  created_at     DateTime  @default(now())
+  horse          Horse     @relation(fields: [horse_id], references: [horse_id], onDelete: Cascade)
+  staff          Staff?    @relation(fields: [staff_id], references: [staff_id], onDelete: SetNull)
+}
+
+model HorseTrainingRecord {
+  training_record_id Int       @id @default(autoincrement())
+  horse_id           Int
+  staff_id           String?
+  training_date      DateTime
+  training_type      String
+  progress_notes     String?
+  rating             Int?
+  created_at         DateTime  @default(now())
+  horse              Horse     @relation(fields: [horse_id], references: [horse_id], onDelete: Cascade)
+  staff              Staff?    @relation(fields: [staff_id], references: [staff_id], onDelete: SetNull)
+}
+
+model HorseCompetition {
+  horse_id Int
+  event_id Int
+  result   String?
+  ranking  Int?
+  score    Decimal? @db.Decimal(8, 2)
+  horse    Horse @relation(fields: [horse_id], references: [horse_id], onDelete: Cascade)
+  event    Event @relation(fields: [event_id], references: [event_id], onDelete: Cascade)
+
+  @@id([horse_id, event_id])
+}
+
+model CalendarEntry {
+  calendar_entry_id Int       @id @default(autoincrement())
+  title             String
+  entry_type        String
+  start_at          DateTime
+  end_at            DateTime
+  horse_id          Int?
+  staff_id          String?
+  member_id         Int?
+  location_id       Int?
+  booking_id        Int?
+  event_id          Int?
+  status            String    @default("Scheduled")
+  created_by_user_id Int?
+  created_at        DateTime  @default(now())
+  horse             Horse?        @relation(fields: [horse_id], references: [horse_id], onDelete: SetNull)
+  staff             Staff?        @relation(fields: [staff_id], references: [staff_id], onDelete: SetNull)
+  member            Member?       @relation(fields: [member_id], references: [member_id], onDelete: SetNull)
+  location          Location?     @relation(fields: [location_id], references: [location_id], onDelete: SetNull)
+  booking           Booking?      @relation(fields: [booking_id], references: [booking_id], onDelete: SetNull)
+  event             Event?        @relation(fields: [event_id], references: [event_id], onDelete: SetNull)
+  created_by        UserAccount?  @relation(fields: [created_by_user_id], references: [user_id], onDelete: SetNull)
+
+  @@index([start_at, end_at])
+}
+
+model InventoryTransaction {
+  transaction_id       Int       @id @default(autoincrement())
+  item_id              Int
+  transaction_type     String
+  quantity             Int
+  reference            String?
+  performed_by_user_id Int?
+  created_at           DateTime  @default(now())
+  item                 Inventory @relation(fields: [item_id], references: [item_id], onDelete: Cascade)
+  performed_by         UserAccount? @relation(fields: [performed_by_user_id], references: [user_id], onDelete: SetNull)
+}
+
+model MemberActivity {
+  activity_id   Int      @id @default(autoincrement())
+  member_id     Int
+  activity_type String
+  description   String?
+  activity_date DateTime
+  created_at    DateTime @default(now())
+  member        Member   @relation(fields: [member_id], references: [member_id], onDelete: Cascade)
+}
+
+model EventRegistration {
+  registration_id   Int      @id @default(autoincrement())
+  event_id          Int
+  member_id         Int?
+  horse_id          Int?
+  rider_name        String?
+  registration_status String @default("Registered")
+  registered_at     DateTime @default(now())
+  event             Event    @relation(fields: [event_id], references: [event_id], onDelete: Cascade)
+  member            Member?  @relation(fields: [member_id], references: [member_id], onDelete: SetNull)
+  horse             Horse?   @relation(fields: [horse_id], references: [horse_id], onDelete: SetNull)
+
+  @@unique([event_id, member_id, horse_id])
+}
+
+model CompetitionResult {
+  result_id          Int       @id @default(autoincrement())
+  event_id           Int
+  horse_id           Int?
+  member_id          Int?
+  result             String?
+  ranking            Int?
+  score              Decimal?  @db.Decimal(8, 2)
+  is_official        Boolean   @default(false)
+  verified_by_user_id Int?
+  verified_at        DateTime?
+  notes              String?
+  created_at         DateTime  @default(now())
+  event              Event     @relation(fields: [event_id], references: [event_id], onDelete: Cascade)
+  horse              Horse?    @relation(fields: [horse_id], references: [horse_id], onDelete: SetNull)
+  member             Member?   @relation(fields: [member_id], references: [member_id], onDelete: SetNull)
+  verified_by        UserAccount? @relation("ResultVerifier", fields: [verified_by_user_id], references: [user_id], onDelete: SetNull)
+}
+
+model Payment {
+  payment_id     Int       @id @default(autoincrement())
+  member_id      Int?
+  booking_id     Int?
+  event_id       Int?
+  amount         Decimal   @db.Decimal(12, 2)
+  payment_date   DateTime
+  payment_method String
+  payment_status String    @default("Pending")
+  currency       String    @default("JOD")
+  notes          String?
+  created_at     DateTime  @default(now())
+  member         Member?   @relation(fields: [member_id], references: [member_id], onDelete: SetNull)
+  booking        Booking?  @relation(fields: [booking_id], references: [booking_id], onDelete: SetNull)
+  event          Event?    @relation(fields: [event_id], references: [event_id], onDelete: SetNull)
+
+  @@index([payment_date, payment_status])
+}
+
+model BookingHistory {
+  history_id         Int         @id @default(autoincrement())
+  booking_id         Int
+  previous_status    String?
+  new_status         String
+  changed_by_user_id Int?
+  note               String?
+  changed_at         DateTime    @default(now())
+  booking            Booking     @relation(fields: [booking_id], references: [booking_id], onDelete: Cascade)
+  changed_by         UserAccount? @relation(fields: [changed_by_user_id], references: [user_id], onDelete: SetNull)
+}
+
+model StallReservation {
+  reservation_id     Int       @id @default(autoincrement())
+  stall_id           String
+  horse_id           Int?
+  start_at           DateTime
+  end_at             DateTime
+  reservation_status String    @default("Reserved")
+  created_by_user_id Int?
+  created_at         DateTime  @default(now())
+  stall              Stall     @relation(fields: [stall_id], references: [stall_id], onDelete: Cascade)
+  horse              Horse?    @relation(fields: [horse_id], references: [horse_id], onDelete: SetNull)
+  created_by         UserAccount? @relation(fields: [created_by_user_id], references: [user_id], onDelete: SetNull)
+}
+
+model DocumentRecord {
+  document_id       Int       @id @default(autoincrement())
+  horse_id          Int?
+  member_id         Int?
+  event_id          Int?
+  title             String
+  document_type     String
+  file_url          String
+  access_scope      String    @default("Private")
+  created_by_user_id Int?
+  created_at        DateTime  @default(now())
+  horse             Horse?    @relation(fields: [horse_id], references: [horse_id], onDelete: Cascade)
+  member            Member?   @relation(fields: [member_id], references: [member_id], onDelete: Cascade)
+  event             Event?    @relation(fields: [event_id], references: [event_id], onDelete: Cascade)
+  created_by        UserAccount? @relation(fields: [created_by_user_id], references: [user_id], onDelete: SetNull)
+}
+
+model Announcement {
+  announcement_id   Int       @id @default(autoincrement())
+  title             String
+  body              String
+  published_at      DateTime?
+  is_published      Boolean   @default(false)
+  created_by_user_id Int?
+  created_at        DateTime  @default(now())
+  updated_at        DateTime  @updatedAt
+  created_by        UserAccount? @relation(fields: [created_by_user_id], references: [user_id], onDelete: SetNull)
+}
+
+model PasswordReset {
+  reset_id    Int       @id @default(autoincrement())
+  user_id     Int
+  token_hash  String    @unique
+  expires_at  DateTime
+  used_at     DateTime?
+  created_at  DateTime  @default(now())
+  user        UserAccount @relation(fields: [user_id], references: [user_id], onDelete: Cascade)
+}
